@@ -179,7 +179,7 @@ jobs:
 
           # Execute HTTP POST, capturing the HTTP status and body so failures are diagnosable
           HTTP_RESPONSE=$(curl -sS -w '\nHTTP_STATUS:%{http_code}' -X POST "https://api-development.qualityclouds.com/api/v2/bulk-write-off-by-scan-type" \
-            -H "Authorization: Bearer ${{ secrets.QC_TOKEN }}" \
+            -H "Authorization: Bearer ${{ secrets.QC_TOKEN_DEV }}" \
             -H "Accept: application/vnd.api+json" \
             -H "Content-Type: application/vnd.api+json" \
             -H "client-name: Salesforce" \
