@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AiAgentDefinitionVersion xmlns="http://soap.sforce.com/2006/04/metadata">
+    <articleAnswersGPTEnabled>false</articleAnswersGPTEnabled>
+    <billingMode>ActionBased</billingMode>
+    <citationsEnabled>false</citationsEnabled>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>The agent instructions</description>
+        <developerName>AgentScriptInternal_agent_instructions</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Agent Instructions</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Boolean</dataType>
+        <description>Runtime condition evaluation for if statements</description>
+        <developerName>AgentScriptInternal_condition_1</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Runtime Condition 1</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>The next topic to be visited</description>
+        <developerName>AgentScriptInternal_next_topic</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Next Topic</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>Email address the user wants to write to</description>
+        <developerName>recipient</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Recipient</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>Never used, on purpose</description>
+        <developerName>unused_note</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Unused Note</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <genAiPlannerName>QC_Scan_Test_Agent_v1</genAiPlannerName>
+    <isScriptCompatibleAgent>true</isScriptCompatibleAgent>
+    <knowledgeActionEnabled>false</knowledgeActionEnabled>
+    <knowledgeFallbackEnabled>false</knowledgeFallbackEnabled>
+    <planner>
+        <fullName>QC_Scan_Test_Agent_v1</fullName>
+        <agentGraphRef>20ZgL00000DeWuY</agentGraphRef>
+        <description>Test agent used to check how Quality Clouds scans read Agent Script</description>
+        <localTopicLinks>
+            <genAiPluginName>agent_router</genAiPluginName>
+        </localTopicLinks>
+        <localTopicLinks>
+            <genAiPluginName>email_help</genAiPluginName>
+        </localTopicLinks>
+        <localTopicLinks>
+            <genAiPluginName>general_help</genAiPluginName>
+        </localTopicLinks>
+        <localTopics>
+            <canEscalate>false</canEscalate>
+            <description>Route the user to the right subagent</description>
+            <genAiPluginInstructions>
+                <description>You are a helpful assistant for internal employees. Be brief and polite.</description>
+                <developerName>instruction0_179gL000003PkkH</developerName>
+                <language>en_US</language>
+                <masterLabel>instruction0_179gL000003PkkH</masterLabel>
+                <sortOrder>1</sortOrder>
+            </genAiPluginInstructions>
+            <language>en_US</language>
+            <localDeveloperName>agent_router</localDeveloperName>
+            <masterLabel>Agent Router</masterLabel>
+            <pluginType>Topic</pluginType>
+        </localTopics>
+        <localTopics>
+            <canEscalate>false</canEscalate>
+            <description>Helps the user to send an email</description>
+            <genAiPluginInstructions>
+                <description>You are a helpful assistant for internal employees. Be brief and polite.</description>
+                <developerName>instruction0_179gL000003PkkJ</developerName>
+                <language>en_US</language>
+                <masterLabel>instruction0_179gL000003PkkJ</masterLabel>
+                <sortOrder>1</sortOrder>
+            </genAiPluginInstructions>
+            <language>en_US</language>
+            <localActionLinks>
+                <functionName>echo_text</functionName>
+            </localActionLinks>
+            <localActions>
+                <description>Repeats a text</description>
+                <invocationTarget>QC_Scan_Test_Echo</invocationTarget>
+                <invocationTargetType>flow</invocationTargetType>
+                <isConfirmationRequired>false</isConfirmationRequired>
+                <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+                <localDeveloperName>echo_text</localDeveloperName>
+                <masterLabel>Echo Text</masterLabel>
+            </localActions>
+            <localDeveloperName>email_help</localDeveloperName>
+            <masterLabel>Email Help</masterLabel>
+            <pluginType>Topic</pluginType>
+        </localTopics>
+        <localTopics>
+            <canEscalate>false</canEscalate>
+            <description>Answers general questions</description>
+            <genAiPluginInstructions>
+                <description>You are a helpful assistant for internal employees. Be brief and polite.</description>
+                <developerName>instruction0_179gL000003PkkI</developerName>
+                <language>en_US</language>
+                <masterLabel>instruction0_179gL000003PkkI</masterLabel>
+                <sortOrder>1</sortOrder>
+            </genAiPluginInstructions>
+            <language>en_US</language>
+            <localDeveloperName>general_help</localDeveloperName>
+            <masterLabel>General Help</masterLabel>
+            <pluginType>Topic</pluginType>
+        </localTopics>
+        <masterLabel>QC Scan Test Agent</masterLabel>
+        <plannerType>Atlas__ConcurrentMultiAgentOrchestration</plannerType>
+    </planner>
+    <smallTalkEnabled>false</smallTalkEnabled>
+    <staticPromptsEnabled>false</staticPromptsEnabled>
+    <status>Inactive</status>
+    <stopRecPrompts>false</stopRecPrompts>
+    <surfacesEnabled>false</surfacesEnabled>
+    <toneType>Casual</toneType>
+    <version>1</version>
+    <welcomeMessage>Hi, I am the QC test agent.</welcomeMessage>
+</AiAgentDefinitionVersion>

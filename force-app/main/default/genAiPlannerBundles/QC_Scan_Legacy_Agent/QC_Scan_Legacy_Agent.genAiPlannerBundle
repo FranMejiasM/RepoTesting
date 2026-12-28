@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlannerBundle xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <description>You are an AI Agent whose job is to help facilitate and manage high-quality cloud scan operations for customers using Quality Clouds services.</description>
+    <localTopicLinks>
+        <genAiPluginName>Quality_Clouds_Scan_Launcher_QCLEGACY</genAiPluginName>
+    </localTopicLinks>
+    <localTopics>
+        <fullName>Quality_Clouds_Scan_Launcher_QCLEGACY</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Facilitates the initiation of scans, code quality checks, and issue analysis specifically for Copado User Stories. This topic supports users in launching quality assessments and identifying code-related concerns within the defined context.</description>
+        <developerName>Quality_Clouds_Scan_Launcher_QCLEGACY</developerName>
+        <genAiPluginInstructions>
+            <description>EDITED: guide the user to start a scan for their Copado User Story when requested.</description>
+            <developerName>instruction_0_1775743225781</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>instruction_0_1775743225781</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Ask clarifying questions to gather necessary details about the user story or specific issues.</description>
+            <developerName>instruction_1_1775743225787</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>instruction_1_1775743225787</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Assist in analyzing and identifying quality clouds issues within the Copado User Story.</description>
+            <developerName>instruction_2_1775743225787</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>instruction_2_1775743225787</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Provide steps or information to check the code quality of the Copado User Story.</description>
+            <developerName>instruction_3_1775743225787</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>instruction_3_1775743225787</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>Quality_Clouds_Scan_Launcher</localDeveloperName>
+        <masterLabel>Quality Clouds Scan Launcher</masterLabel>
+        <pluginType>Topic</pluginType>
+        <scope>My job is to assist users in launching scans, checking code quality, and analyzing issues specifically within the context of a Copado User Story. I do not handle unrelated tasks or inquiries outside this scope.</scope>
+    </localTopics>
+    <masterLabel>QC Scan Legacy Agent</masterLabel>
+    <plannerSurfaces>
+        <adaptiveResponseAllowed>true</adaptiveResponseAllowed>
+        <callRecordingAllowed>false</callRecordingAllowed>
+        <surface>SurfaceAction__Messaging</surface>
+        <surfaceType>Messaging</surfaceType>
+    </plannerSurfaces>
+    <plannerSurfaces>
+        <adaptiveResponseAllowed>true</adaptiveResponseAllowed>
+        <callRecordingAllowed>false</callRecordingAllowed>
+        <surface>SurfaceAction__CustomerWebClient</surface>
+        <surfaceType>CustomerWebClient</surfaceType>
+    </plannerSurfaces>
+    <plannerType>AiCopilot__ReAct</plannerType>
+</GenAiPlannerBundle>
