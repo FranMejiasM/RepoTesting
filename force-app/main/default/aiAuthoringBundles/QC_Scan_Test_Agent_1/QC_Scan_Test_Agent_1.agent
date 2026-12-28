@@ -1,0 +1,60 @@
+# Test agent for the Quality Clouds scans (QBRT-4291)
+config:
+    developer_name: "QC_Scan_Test_Agent"
+    agent_label: "QC Scan Test Agent"
+    agent_type: "AgentforceEmployeeAgent"
+    description: "Test agent used to check how Quality Clouds scans read Agent Script"
+
+variables:
+    recipient: mutable string = ""
+        description: "Email address the user wants to write to"
+    unused_note: mutable string = ""
+        description: "Never used, on purpose"
+
+system:
+    instructions: "You are a helpful assistant for internal employees. Be brief and polite."
+    messages:
+        welcome: "Hi, I am the QC test agent."
+        error: "Sorry, something went wrong."
+
+start_agent agent_router:
+    description: "Route the user to the right subagent"
+    reasoning:
+        instructions: ->
+            | Choose the tool that best matches the request.
+        actions:
+            go_to_email: @utils.transition to @subagent.email_help
+                description: "Send an email"
+            go_to_general: @utils.transition to @subagent.general_help
+                description: "General questions"
+
+subagent email_help:
+    description: "Helps the user to send an email"
+    actions:
+        echo_text:
+            description: "Repeats a text"
+            inputs:
+                inputText: string
+                    description: "Text to repeat"
+                    is_required: True
+            outputs:
+                outputText: string
+                    description: "The same text"
+            target: "flow://QC_Scan_Test_Echo"
+    reasoning:
+        instructions: ->
+            if @variables.recipient != "":
+                | The recipient is {!@variables.recipient}.
+            | Ask for the recipient and the text, then use {!@actions.echo_text}.
+        actions:
+            save_recipient: @utils.setVariables
+                description: "Store the recipient"
+                with recipient=...
+            echo_text: @actions.echo_text
+                with inputText=...
+
+subagent general_help:
+    description: "Answers general questions"
+    reasoning:
+        instructions: ->
+            | Answer briefly. See https://example.my.salesforce.com for the internal portal.

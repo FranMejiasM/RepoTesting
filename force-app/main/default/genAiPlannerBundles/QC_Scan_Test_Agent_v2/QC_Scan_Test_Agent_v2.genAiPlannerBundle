@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlannerBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Test agent used to check how Quality Clouds scans read Agent Script</description>
+    <localTopicLinks>
+        <genAiPluginName>agent_router_16jgL000002zm09</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>email_help_16jgL000002zm09</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>general_help_16jgL000002zm09</genAiPluginName>
+    </localTopicLinks>
+    <localTopics>
+        <fullName>general_help_16jgL000002zm09</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Answers general questions</description>
+        <developerName>general_help_16jgL000002zm09</developerName>
+        <genAiPluginInstructions>
+            <description>You are a helpful assistant for internal employees. Be brief and polite.</description>
+            <developerName>instruction0_179gL000003Pl6r</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179gL000003Pl6r</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>general_help</localDeveloperName>
+        <masterLabel>General Help</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>agent_router_16jgL000002zm09</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Route the user to the right subagent</description>
+        <developerName>agent_router_16jgL000002zm09</developerName>
+        <genAiPluginInstructions>
+            <description>You are a helpful assistant for internal employees. Be brief and polite.</description>
+            <developerName>instruction0_179gL000003Pl6t</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179gL000003Pl6t</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>agent_router</localDeveloperName>
+        <masterLabel>Agent Router</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>email_help_16jgL000002zm09</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Helps the user to send an email</description>
+        <developerName>email_help_16jgL000002zm09</developerName>
+        <genAiPluginInstructions>
+            <description>You are a helpful assistant for internal employees. Be brief and polite.</description>
+            <developerName>instruction0_179gL000003Pl6s</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179gL000003Pl6s</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>echo_text_179gL000003Pl6s</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>echo_text_179gL000003Pl6s</fullName>
+            <description>Repeats a text</description>
+            <developerName>echo_text_179gL000003Pl6s</developerName>
+            <invocationTarget>QC_Scan_Test_Echo</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>echo_text</localDeveloperName>
+            <masterLabel>Echo Text</masterLabel>
+        </localActions>
+        <localDeveloperName>email_help</localDeveloperName>
+        <masterLabel>Email Help</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <masterLabel>QC Scan Test Agent</masterLabel>
+    <plannerType>Atlas__ConcurrentMultiAgentOrchestration</plannerType>
+</GenAiPlannerBundle>
