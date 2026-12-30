@@ -1,0 +1,34 @@
+# QBRT-4316 test, development environment. issue_comment workflows only run from the default branch.
+name: Quality Clouds policy approval
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  policy-approval:
+    if: >-
+      github.event.issue.pull_request &&
+      startsWith(github.event.comment.body, '/policy-approval') &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association)
+    runs-on: ubuntu-latest
+    env:
+      PR_NUMBER: ${{ github.event.issue.number }}
+    steps:
+      - name: Request the approval
+        env:
+          API_URL: https://api-development.qualityclouds.com
+          QC_API_KEY: ${{ secrets.QC_TOKEN_DEV }}
+          QC_POLICY_COMMENT: ${{ github.event.comment.body }}
+          QC_POLICY_MERGE_REQUEST: ${{ github.event.issue.number }}
+        run: |
+          set -o pipefail
+          docker run --rm -e API_URL -e QC_API_KEY -e QC_POLICY_COMMENT -e QC_POLICY_MERGE_REQUEST -e GITHUB_ACTOR \
+            --entrypoint python3 qualityclouds/pipeline-salesforce:testing /opt/request_policy_approval.py | tee result.txt
+      - name: Reply with the result
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file result.txt
