@@ -1,0 +1,14 @@
+{
+  "required" : [ "inputText" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "inputText" : {
+      "title" : "Input Text",
+      "description" : "Text to repeat",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}
